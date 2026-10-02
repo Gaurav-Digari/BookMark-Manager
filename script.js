@@ -15,17 +15,7 @@ const COLORS = [
     "#2F6B63",
     "#8C3F1F"
 ]
-let bookmarks = [
-    {
-        id: 1,
-        title: 'Youtube',
-        url: "https://youtube.com",
-        tags: ["videos", "tutorial"],
-        note: "Awesome video tutorials",
-        created: Date.now(),
-        color: colorForInitial()
-    }
-]
+let bookmarks = []
 
 
 function colorForInitial() {
@@ -381,12 +371,3 @@ function toggleDrawer(open){
 addFab.addEventListener("click",()=>toggleDrawer(true))
 overlay.addEventListener("click",()=>toggleDrawer(false))
 $("sidebarClose").addEventListener("click",()=>toggleDrawer(false))
-
-//Day1   1.5hr
-//Day2   1.5hr 
-//Day3   2.10 hr
-//Day 4  2hr
-//Day5   1.5hr
-//Day6   1.2hr
-//Day7   1hr
-
