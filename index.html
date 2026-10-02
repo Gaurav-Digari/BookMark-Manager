@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookMark Manager</title>
+    <link
+        href="https://fonts.googleapis.com/css?family=Fraunces:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css?family=Instrument+Sans:regular,500,600,700,italic,500italic,600italic,700italic"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <h1 class="logo">B-Manage <span>.</span></h1>
+        <p class="bookmark-count" id="bookmark-count">0 Saved</p>
+    </header>
+
+    <div class="workspace">
+        <aside class="sidebar" id="sidebar">
+            <button id="sidebarClose" class="sidebar-close" type="button">+</button>
+            <h2 class="sidebar-title">Save a link</h2>
+            <form id="addForm">
+                <label class="field">
+                    <span class="field-label">ADDRESS</span>
+                    <input type="text" class="input" id="urlInput" placeholder="example.com/article" required>
+                </label>
+
+                <label class="field">
+                    <span class="field-label">TITLE <em>— optional</em> </span>
+                    <input type="text" class="input" id="titleInput" placeholder="Taken from the address if blank">
+                </label>
+
+                <label class="field">
+                    <span class="field-label">TAGS</span>
+                    <input type="text" class="input" id="tagsInput" placeholder="reading, ui, web design">
+                </label>
+
+                <label class="field">
+                    <span class="field-label">NOTE</span>
+                    <textarea class="input" id="noteInput" placeholder="Why this is worth keeping">
+                </textarea>
+                </label>
+                <button class="btn btn-primary" type="submit">Save Bookmark</button>
+            </form>
+            <hr class="sidebar-divider">
+            <h2 class="sidebar-title">Tags</h2>
+            <div class="tag-cloud" id="tagCloud">
+            </div>
+        </aside>
+
+        <main class="stacks">
+            <div class="toolbar">
+                <label class="search">
+                    <input type="search" class="input" id="searchInput"
+                        placeholder="Search titles, addresses, notes, tags">
+                </label>
+
+                <label>
+                    <select id="sortSelect" class="select">
+                        <option value="new">Newest First</option>
+                        <option value="old">Oldest First</option>
+                    </select>
+                </label>
+            </div>
+            <div id="results"> </div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" hidden>
+        <span id="toastText">Bookmark Deleted</span>
+        <button class="btn" id="undoBtn">Undo</button>
+    </div>
+
+    <dialog id="editDialog">
+        <form method="dialog" id="editForm">
+            <h2 class="dialog-title">Edit Bookmark</h2>
+            <label class="field">
+                <span class="field-label">Address </span>
+                <input type="text" class="input" id="editUrl" required />
+            </label>
+
+            <label class="field">
+                <span class="field-label">Title </span>
+                <input type="text" class="input" id="editTitle" />
+            </label>
+
+            <label class="field">
+                <span class="field-label">Tags</span>
+                <input type="text" class="input" id="editTags" />
+            </label>
+
+            <label class="field">
+                <span class="field-label">Note</span>
+                <textarea class="input" id="editNote"> </textarea>
+            </label>
+            <div class="dialog-actions">
+                <button class="btn" value="cancel" formnovalidate>Cancel</button>
+                <button class="btn btn-primary" value="save">Save Changes</button>
+            </div>
+        </form>
+    </dialog>
+    <button id="addFab" class="add-fab">+ New</button>
+    <div class="overlay" id="overlay"></div>
+</body>
+
+</html>
